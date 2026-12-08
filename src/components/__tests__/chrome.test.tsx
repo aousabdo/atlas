@@ -22,6 +22,14 @@ function at(path: string) {
   return { user }
 }
 
+describe('credit', () => {
+  it('names OCEANS LLC in the header on every view', () => {
+    at('/reference')
+    const header = screen.getByRole('tablist', { name: 'Views' }).closest('header') as HTMLElement
+    expect(within(header).getByText('Built by OCEANS LLC')).toBeInTheDocument()
+  })
+})
+
 describe('shortcuts dialog', () => {
   it('opens from the toolbar button', async () => {
     const { user } = at('/reference')
