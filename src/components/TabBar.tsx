@@ -17,6 +17,9 @@ export function TabBar({ actions }: { actions?: React.ReactNode }) {
   return (
     <header className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-4 py-2">
       <Logo />
+      {/* Plain text, not a link: the build may load nothing from the network
+          (scripts/check-offline.mjs) and the standalone copy runs air-gapped. */}
+      <span className="mr-2 whitespace-nowrap text-xs text-muted">Built by OCEANS LLC</span>
       <nav role="tablist" aria-label="Views" className="flex flex-wrap gap-1">
         {TABS.map((tab) => (
           <NavLink
@@ -38,9 +41,6 @@ export function TabBar({ actions }: { actions?: React.ReactNode }) {
       </nav>
       <div className="ml-auto flex items-center gap-2">
         {actions}
-        {/* Plain text, not a link: the build may load nothing from the network
-            (scripts/check-offline.mjs) and the standalone copy runs air-gapped. */}
-        <span className="whitespace-nowrap text-xs text-muted">Built by OCEANS LLC</span>
         <ThemeToggle />
       </div>
     </header>
