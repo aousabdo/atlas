@@ -38,6 +38,9 @@ export function TabBar({ actions }: { actions?: React.ReactNode }) {
       </nav>
       <div className="ml-auto flex items-center gap-2">
         {actions}
+        {/* Plain text, not a link: the build may load nothing from the network
+            (scripts/check-offline.mjs) and the standalone copy runs air-gapped. */}
+        <span className="whitespace-nowrap text-xs text-muted">Built by OCEANS LLC</span>
         <ThemeToggle />
       </div>
     </header>
